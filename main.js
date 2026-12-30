@@ -31,35 +31,62 @@ let cars = [];
 let numcars = 20;
 const maxspeed = 0.015;
 
+let cargap = 0.30;
+const mingap = 0.15;
+const acceleration = 0.00025;   // Dont you wonder where is clutch?
+const brake = 0.0018;    // Its a Automatic Car, so no cluch :)
+let reactiondelay = 10;
+
 function setupcars() {
     cars = [];
     for (let i = 0; i < numcars; i++) {
         let angle = (i / numcars) * Math.PI * 2;
         cars.push({
             angle: angle,
-            speed: maxspeed
+            speed: maxspeed,
+            braking: false,
+            gaphistory: []
         });
     }
+
+    cars[0].speed = 0;
 }
 
 function drawcars() {
     for (let i = 0; i < cars.length; i++) {
         let car = cars[i];
-        let x = centerX + Math.cos(car.angle) * roadradius; //Love Mathmatics (Yum emogi T-T)
+        let x = centerX + Math.cos(car.angle) * roadradius; //Love Mathematics (Yum emogi T-T)
         let y = centerY + Math.sin(car.angle) * roadradius;
+
+        let ratio = car.speed / maxspeed;
+        let color = "#e74c3c"; // red color for traffic jam
+        if (ratio > 0.7) {
+            color = "#2ecc71" // green color for smooth traffic
+        }
+        else if (ratio > 0.3) {
+            color = "#f39c12" // orange color for slower traffic
+        }
 
         context.save();
         context.translate(x, y);
         context.rotate(car.angle);
 
         //Car Body!
-        context.fillStyle = "#2ecc71"
+        context.fillStyle = color;
         context.fillRect(-6, -11, 12, 22)
 
 
         //Car's WinShield At the front
         context.fillStyle = "#222";
         context.fillRect(-4, 2, 8, 5);
+
+
+        // red brake lights at back
+        if (car.braking) {
+            context.fillStyle = "#ff2e2e";
+            context.fillRect(-5, -12, 3, 3);
+            context.fillRect(2, -12, 3, 3);
+        }
 
         context.restore();
     }
@@ -68,8 +95,54 @@ function drawcars() {
 
 function update() {
     for (let i = 0; i < cars.length; i++) {
-        cars[i].angle = (cars[i].angle + cars[i].speed) % (Math.PI * 2); // Math EveryWhere :)
+        let car = cars[i];
+        let frontcar = cars[(i + 1) % cars.length];
+
+        let gap = frontcar.angle - car.angle;
+        if (gap < 0) gap += Math.PI * 2;
+
+        // remember recent Gaps For reaction de....lay!! (Dont know Why i wrote delay like that {Cry Emogi T-T})
+        car.gaphistory.push(gap);
+        if (car.gaphistory.length > reactiondelay + 1) {
+            car.gaphistory.shift();
+        }
+        
+        let seengap = car.gaphistory[0];
+
+        // Pick the speed user wants
+        let targetspeed = maxspeed;
+        if (seengap < mingap) {
+            targetspeed = 0;
+        }
+
+        else if (seengap < cargap) {
+            targetspeed = maxspeed * ((seengap - mingap) / (cargap - mingap));
+        }
+
+        // fast braking system and slow acceleration
+        if (car.speed > targetspeed) {
+            car.speed -= brake;
+            if (car.speed < targetspeed) car.speed = targetspeed;
+            car.braking = true;
+        }
+        else {
+            car.speed += acceleration;
+            if (car.speed > targetspeed) car.speed = targetspeed;
+            car.braking = false;
+        }
+
+        // emergency stop so no cars overlap
+        if (gap <= mingap) {
+            car.speed = 0;
+            car.braking = true;
+        }
     }
+
+    // move all cars forward
+    for (let i = 0; i < cars.length; i++) {
+        cars[i].angle = (cars[i].angle + cars[i].speed) % (Math.PI * 2);
+    }
+
 }
 // Animation For The Carss !
 function loop() {
