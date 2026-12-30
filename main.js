@@ -46,7 +46,7 @@ function drawcars() {
     for (let i = 0; i < cars.length; i++) {
         let car = cars[i];
         let x = centerX + Math.cos(car.angle) * roadradius; //Love Mathmatics (Yum emogi T-T)
-        let y = centerY = Math.sin(car.angle) * roadradius;
+        let y = centerY + Math.sin(car.angle) * roadradius;
 
         context.save();
         context.translate(x, y);
@@ -54,7 +54,7 @@ function drawcars() {
 
         //Car Body!
         context.fillStyle = "#2ecc71"
-        context.fillRect = "-6, -11, 12, 22"
+        context.fillRect(-6, -11, 12, 22)
 
 
         //Car's WinShield At the front
@@ -64,3 +64,20 @@ function drawcars() {
         context.restore();
     }
 }
+
+
+function update() {
+    for (let i = 0; i < cars.length; i++) {
+        cars[i].angle = (cars[i].angle + cars[i].speed) % (Math.PI * 2); // Math EveryWhere :)
+    }
+}
+// Animation For The Carss !
+function loop() {
+    update();
+    drawroad();
+    drawcars();
+    requestAnimationFrame(loop);
+}
+
+setupcars();
+loop();
