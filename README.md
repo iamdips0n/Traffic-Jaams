@@ -11,7 +11,7 @@ An interactive explorable about **traffic jams** — a circular highway with no 
 - **Test the "1 Calm Car" fix:** Turn Calm Car: ON to turn one car blue — It creates a buffer space ahead and clears the jam for all 20 drivers.
 - **Play with the Options Below:** Adjust the number of cars, driver reaction delay, and safe following gap while seeing the live average speed change in the road.
 
-## The Real Experiments Behind This
+## The Real Experiments Behind This (BTW GOT THE IDEA FROM A RANDOM YT SHORTS ABOUT THIS TOPIC)
 This simulation is based on two real-world traffic physics experiments:
 - **Wikipedia — Traffic Waves (Phantom Jams):** [en.wikipedia.org/wiki/Traffic_wave](https://en.wikipedia.org/wiki/Traffic_wave)
 - **The 2008 Circular Track Experiment (Sugiyama et al.:** Put 22 real drivers on a single-lane circular road and showed that small speed change alone can create jams — [Read the paper (IOPscience)](https://iopscience.iop.org/article/10.1088/1367-2630/10/3/033001)
