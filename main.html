@@ -20,6 +20,28 @@
 </div>
 <p class="hint">Tip: You can also click any car on the road</p>
 
+<div class="stats">
+    <span>Average Speed: <strong id="avgspeed"></strong></span>
+    <span>Status: <strong id="status">Smooth Flow</strong></span>
+</div> 
+
+<div class="controls">
+    <label>
+        Number of Cars: <span id="carsval">20</span> // carsval means car value
+        <input type="range" id="carsslider" min="8" max="28" value="20">
+    </label>
+
+    <label>
+        Reaction Delay: <span id="delayval">10</span>
+        <input type="range" id="delayslider" min="0" max="25" value="10">
+    </label>
+
+    <label>
+        Safe Following Gap: <span id="gapval">0.30</span>
+        <input type="range" id="gapslider" min="0.20" max="0.50" step="0.02" value="0.30">
+    </label>
+</div>
+
 <script src="main.js"></script>
 
 </body>

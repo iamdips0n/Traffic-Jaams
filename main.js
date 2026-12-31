@@ -110,7 +110,7 @@ function update() {
 
         // remember recent Gaps For reaction de....lay!! (Dont know Why i wrote delay like that {Cry Emogi T-T})
         car.gaphistory.push(gap);
-        if (car.gaphistory.length > reactiondelay + 1) {
+        while (car.gaphistory.length > reactiondelay + 1) {
             car.gaphistory.shift();
         }
         
@@ -157,6 +157,16 @@ function update() {
     }
 
 }
+
+function updatestats() {
+    let total = 0;
+    for (let i = 0; i < cars.length; i++) {
+        total += cars[i].speed;
+    }
+
+    let avg = total
+}
+
 // Animation For The Carss !
 function loop() {
     update();
