@@ -36,6 +36,7 @@ const mingap = 0.15;
 const acceleration = 0.00025;   // Dont you wonder where is clutch?
 const brake = 0.0018;    // Its a Automatic Car, so no cluch :)
 let reactiondelay = 10;
+let calmmode = false;
 
 function setupcars() {
     cars = [];
@@ -64,6 +65,9 @@ function drawcars() {
         }
         else if (ratio > 0.3) {
             color = "#f39c12" // orange color for slower traffic
+        }
+        if (calmmode && i === 0) {
+            color = "#3498db"   // our new blue car!!
         }
 
         context.save();
@@ -116,7 +120,31 @@ function update() {
         
         let seengap = car.gaphistory[0];
 
-        // Pick the speed user wants
+        if (calmmode && i === 0) {
+            let calmmax = maxspeed * 0.90;
+            let calmgap = 0.65;
+            let targetspeed = calmmax;
+
+            if (gap < mingap) {
+                targetspeed = 0;
+            }
+            else if (gap < calmgap) {
+                targetspeed = calmmax * ((gap - mingap) / (calmgap - mingap));
+            }
+
+            if (car.speed > targetspeed) {
+                car.speed -= 0.0005;
+                if (car.speed < targetspeed) car.speed = targetspeed;
+                car.braking = true;
+            }
+            else {
+                car.speed += 0.0003;
+                if (car.speed > targetspeed) car.speed = targetspeed;
+                car.braking = false;
+            }
+        }
+        else {
+                  // Pick the speed user wants
         let targetspeed = maxspeed;
         if (seengap < mingap) {
             targetspeed = 0;
@@ -137,6 +165,7 @@ function update() {
             if (car.speed > targetspeed) car.speed = targetspeed;
             car.braking = false;
         }
+    }
 
         // emergency stop so no cars overlap
         if (gap <= mingap) {
@@ -149,6 +178,7 @@ function update() {
             car.speed  = 0;
             car.braking = true;
         }
+        
     }
 
     // move all cars forward
@@ -167,7 +197,7 @@ function updatestats() {
     let avg = total / cars.length;
     let kmh = Math.round((avg / maxspeed) * 60);
 
-    document.getElementById("avgspeed").texxtContent = kmh + "km/h";
+    document.getElementById("avgspeed").textContent = kmh + "km/h";
     let statusEl = document.getElementById("status");
     if (kmh >= 50) {
         statusEl.textContent = "Smooth Flow"
@@ -193,13 +223,6 @@ function loop () {
     requestAnimationFrame(loop);
 }
 
-// Animaation For The Carss ! 
-function loop() {
-    update();
-    drawroad();
-    drawcars();
-    requestAnimationFrame(loop);
-}
 
 // Click On any Cars To apply its Brake
 canvas.addEventListener("click", function (event) {
@@ -245,5 +268,67 @@ document.getElementById("gapslider").addEventListener("input", function (event) 
     cargap = Number(event.target.value);
     document.getElementById("gapval").textContent = cargap.toFixed(2);
 });
+
+
+const steps = [
+    {
+        title: "1. The Circular Highway Experiment",
+        text: "In 2008, Physicists put 22 real drivers on a single lane circular track without any traffic lights and no way to get out. Right Now everyone is driving at the speed of 60km/h. Click Any Car (or hit 'Tap One Car's Brakes') and watch what happens!!" 
+    },
+    {
+        title: "2. Why Doesn't The Jam Go Away?",
+        text: "Notice how the red jam travels BACKWARD around the road while cars drive forward! Because humans react late and brake harder than they accelerate, every driver over-brakes slightly more than the one ahead. Try dragging Reaction Delay down to 0 below. "
+    },
+    {
+        title: "3. Can Just ONE Calm Driver Fix It?",
+        text: "Start a jam, then click 'calm car: off' to turn ONE car blue. Instead of slamming its brake, the blue car leaves a wide cushion ahead and moves steadily - absorbing the brake wave for all 20 cars!"
+    },
+    {
+        title: "4. Your Turn - Sandbox Mode",
+        text: "Play with the sliders below! Try 10 cars vs 28 cars, or max Reaction Delay vs 0. Real Takeaway: you dont need every car on a highway to be self driving - just 1 out of 20 calm drivers can dissolve a traffic jam!"
+    }
+];
+
+let currentstep = 0;
+
+function showstep() {
+    document.getElementById("steptitle").textContent = steps[currentstep].title;
+    document.getElementById("steptext").textContent = steps[currentstep].text;
+    document.getElementById("stepcount").textContent = (currentstep + 1) + " / " + steps.length;
+    document.getElementById("prevstep").disabled = (currentstep === 0);
+    document.getElementById("nextstep").disabled = (currentstep === steps.length - 1);
+
+}
+
+document.getElementById("prevstep").addEventListener("click", function () {
+    if (currentstep > 0) {
+        currentstep--;
+        showstep();
+    }
+});
+
+document.getElementById("nextstep").addEventListener("click", function () {
+    if (currentstep < steps.length - 1) {
+        currentstep++;
+        showstep();
+    }
+});
+
+document.getElementById("calmbtn").addEventListener("click", function () {
+    calmmode = !calmmode;
+    let btn = document.getElementById("calmbtn");
+    if (calmmode) {
+        btn.textContent = "Calm Car: ON";
+        btn.classList.add("active");
+    }
+    else {
+        btn.textContent = "Calm Car: OFF";
+        btn.classList.remove("active");
+    }
+});
+
+showstep();
+
+
 setupcars();
 loop();

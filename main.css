@@ -66,7 +66,7 @@ button:hover {
     border-radius: 10px;
 }
 
-.controls {
+.controls label {
     display: flex;
     flex-direction: column;
     font-size: 14px;
@@ -77,4 +77,47 @@ button:hover {
 .controls input[type="range"] {
     width: 100%;
     cursor: pointer;
+}
+
+
+.storybox {
+    background-color: #f4f6f8;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    margin: 15px auto;
+    max-width: 500px;
+    text-align: left;
+}
+
+.storybox h2 {
+    margin: 0 0 8px 0;
+    font-size: 18px;
+}
+
+.storybox p {
+    margin: 0 0 12px 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+}
+
+.storynav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.storynav button {
+    padding: 6px 12px;
+    font-size: 13px;
+}
+
+button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#calmbtn.active {
+    background-color: #3498db;
 }
