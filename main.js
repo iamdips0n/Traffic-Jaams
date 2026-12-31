@@ -45,11 +45,10 @@ function setupcars() {
             angle: angle,
             speed: maxspeed,
             braking: false,
-            gaphistory: []
+            gaphistory: [],
+            forcebrake: 0
         });
     }
-
-    cars[0].speed = 0;
 }
 
 function drawcars() {
@@ -86,6 +85,14 @@ function drawcars() {
             context.fillStyle = "#ff2e2e";
             context.fillRect(-5, -12, 3, 3);
             context.fillRect(2, -12, 3, 3);
+        }
+
+        if (car.forcebrake > 0) {
+            context.beginPath();
+            context.arc(0, 0, 18, 0, Math.PI * 2);
+            context.strokeStyle = "#f1c40f";
+            context.lineWidth = 3;
+            context.stroke();
         }
 
         context.restore();
@@ -136,6 +143,12 @@ function update() {
             car.speed = 0;
             car.braking = true;
         }
+
+        if (car.forcebrake > 0) {
+            car.forcebrake--;
+            car.speed  = 0;
+            car.braking = true;
+        }
     }
 
     // move all cars forward
@@ -151,6 +164,34 @@ function loop() {
     drawcars();
     requestAnimationFrame(loop);
 }
+
+// Click On any Cars To apply its Brake
+canvas.addEventListener("click", function (event) {
+    let rect = canvas.getBoundingClientRect();
+    let clickX = event.clientX - rect.left;
+    let clickY = event.clientY - rect.top;
+
+    for (let i = 0; i < cars.length; i++) {
+        let x = centerX + Math.cos(cars[i].angle) * roadradius;   // Maths EveryWhere!!!!!
+        let y = centerY + Math.sin(cars[i].angle) * roadradius;
+        let dist = Math.hypot(clickX - x, clickY - y);
+
+        if (dist < 22) {
+            cars[i].forcebrake = 25;
+            break;
+        }
+    }
+})
+
+document.getElementById("brakebtn").addEventListener("click", function () {
+    if (cars.length > 0) {
+        cars[0].forcebrake = 25;
+    }
+});
+
+document.getElementById("resetbtn"). addEventListener("click", function () {
+    setupcars();
+});
 
 setupcars();
 loop();
