@@ -4,55 +4,64 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Traffic Jams</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    
     <link rel="stylesheet" href="main.css">
 </head>
 <body>
     
 <div class="container">
-<h1> Why Do traffic jams happen out of noWhere</h1>
-<p> An Cool Highway Simulation</p>
+    <h1>Why Do Traffic Jams Happen Out of Nowhere?</h1>
+    <p class="subtitle">A Cool Highway Simulation</p>
 
-<div class="storybox">
-    <h2 id="steptitle"></h2>
-    <p id="steptext"></p>
-    <div class="storynav">
-        <button id="prevstep"> ←Back</button>
-        <span id="stepcount">1 / 4</span>
-        <button id="nextstep">Next -></button>
+    <div class="layout">
+        <div class="left">
+            <canvas id="roadcanvas" width="500" height="500"></canvas>
+            <p class="hint">Tip: Click any car on the road to tap its brakes!</p>
+        </div>
+
+        <div class="right">
+            <div class="storybox">
+                <h2 id="steptitle"></h2>
+                <p id="steptext"></p>
+                <div class="storynav">
+                    <button id="prevstep">← Back</button>
+                    <span id="stepcount">1 / 4</span>
+                    <button id="nextstep">Next →</button>
+                </div>
+            </div>
+
+            <div class="stats">
+                <span>Avg Speed: <strong id="avgspeed">60 km/h</strong></span>
+                <span>Status: <strong id="status">Smooth Flow</strong></span>
+            </div>
+
+            <div class="buttons">
+                <button id="brakebtn">Tap Brakes</button>
+                <button id="calmbtn">Calm Car: OFF</button>
+                <button id="resetbtn">Reset</button>
+            </div>
+
+            <div class="controls">
+                <label>
+                    Number of Cars: <span id="carsval">20</span>
+                    <input type="range" id="carsslider" min="8" max="28" value="20">
+                </label>
+
+                <label>
+                    Reaction Delay: <span id="delayval">10</span>
+                    <input type="range" id="delayslider" min="0" max="25" value="10">
+                </label>
+
+                <label>
+                    Safe Following Gap: <span id="gapval">0.30</span>
+                    <input type="range" id="gapslider" min="0.20" max="0.50" step="0.02" value="0.30">
+                </label>
+            </div>
+        </div>
     </div>
 </div>
-<canvas id="roadcanvas" width="500" height="500"></canvas>
-</div>
-
-<div class = "buttons">
-    <button id="brakebtn">Tap One Car's Brakes</button>
-    <button id="calmbtn">Calm Car: Off</button>
-    <button id="resetbtn">Reset Traffic</button>
-</div>
-<p class="hint">Tip: You can also click any car on the road</p>
-
-<div class="stats">
-    <span>Average Speed: <strong id="avgspeed"></strong></span>
-    <span>Status: <strong id="status">Smooth Flow</strong></span>
-</div> 
-
-<div class="controls">
-    <label>
-        Number of Cars: <span id="carsval">20</span> <!--carsval means car value-->
-        <input type="range" id="carsslider" min="8" max="28" value="20">
-    </label>
-
-    <label>
-        Reaction Delay: <span id="delayval">10</span>
-        <input type="range" id="delayslider" min="0" max="25" value="10">
-    </label>
-
-    <label>
-        Safe Following Gap: <span id="gapval">0.30</span>
-        <input type="range" id="gapslider" min="0.20" max="0.50" step="0.02" value="0.30">
-    </label>
-</div>
-
 <script src="main.js"></script>
 
 </body>

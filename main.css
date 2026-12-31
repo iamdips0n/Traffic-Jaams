@@ -1,14 +1,14 @@
 body {
-    font-family: sans-serif;
-    background-color: white;
-    color: black;
+    font-family: "Inter", sans-serif;
+    background-color: #faf9f6;
+    color: #1a1a1a;
     margin: 0;
-    padding: 20px;
+    padding: 24px 20px;
     text-align: center;
 }
 
 .container {
-    max-width: 650px;
+    max-width: 950px;
     margin: 0 auto;
 }
 
@@ -16,7 +16,7 @@ canvas {
     background-color: white;
     border: 1px solid #ddd;
     border-radius: 10px;
-    margin-top: 15PX;
+    cursor: pointer;
 }
 
 .buttons {
@@ -67,8 +67,7 @@ button:hover {
 }
 
 .controls label {
-    display: flex;
-    flex-direction: column;
+    display: block;
     font-size: 14px;
     font-weight: bold;
     gap: 4px;
@@ -120,4 +119,130 @@ button:disabled {
 
 #calmbtn.active {
     background-color: #3498db;
+}
+
+
+h1 {
+    margin: 0 0 4px 0;
+    font-size: 26px;
+}
+
+.layout {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.right {
+    width: 380px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.storybox, .stats, .buttons, .controls {
+    margin: 0;
+    max-width: none;
+}
+
+.stats {
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 14px;
+}
+
+.controls input[type="range"] {
+    display: block;
+    margin-top: 5px;
+}
+
+.subtitle {
+    margin: 0 0 14px 0;
+    color: #555;
+}
+
+
+
+
+
+/*Lets MAake our website look cool!!*/
+
+
+
+h1, h2, button, strong {
+    font-family: "Space Grotesk", sans-serif;
+}
+
+h1 {
+    font-size: 30px;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    margin: 0 0 22px 0;
+    color: #66635b;
+    font-size: 15px;
+}
+
+.layout {
+    gap: 32px;
+}
+
+.right  {
+    width: 390px;
+    gap: 14px;
+}
+
+.storybox {
+    background-color: #f2f0ea;
+    border-color: #e5e2dc;
+    border-left: 4px solid #1a1a1a;
+}
+
+.stats, .controls {
+    background-color: #ffffff;
+    border-color: #e5e2dc;
+}
+
+#avgspeed {
+    font-variant-numeric: tabular-nums;
+}
+
+#brakebtn {
+    background-color: #d93829;
+}
+
+#brakebtn:hover {
+    background-color: #b92c1f;
+}
+
+#resetbtn {
+    background-color: #eceae4;
+    color: #1a1a1a;
+}
+
+#resetbtn:hover {
+    background-color: #dfdcd4;
+}
+
+.controls label span {
+    float: right;
+    color: #2563eb;
+}
+
+.controls input[type="range"] {
+    clear: both;
+    accent-color: #1a1a1a;
+}
+
+.hint {
+    color: #66635b;
 }
