@@ -164,10 +164,36 @@ function updatestats() {
         total += cars[i].speed;
     }
 
-    let avg = total
+    let avg = total / cars.length;
+    let kmh = Math.round((avg / maxspeed) * 60);
+
+    document.getElementById("avgspeed").texxtContent = kmh + "km/h";
+    let statusEl = document.getElementById("status");
+    if (kmh >= 50) {
+        statusEl.textContent = "Smooth Flow"
+        statusEl.style.color ="#2ecc71"
+
+    } else if (kmh >= 35) {
+        statusEl.textContent = "Slowing Down";
+        statusEl.style.color = "#f39c12"
+
+    } else {
+        statusEl.textContent = "jam!";
+        statusEl.style.color = "#e74c3c";
+
+    
+    }
 }
 
-// Animation For The Carss !
+function loop () {
+    update();
+    drawroad();
+    drawcars();
+    updatestats();
+    requestAnimationFrame(loop);
+}
+
+// Animaation For The Carss ! 
 function loop() {
     update();
     drawroad();
@@ -200,8 +226,24 @@ document.getElementById("brakebtn").addEventListener("click", function () {
 });
 
 document.getElementById("resetbtn"). addEventListener("click", function () {
+    
     setupcars();
 });
 
+document.getElementById("carsslider").addEventListener("input", function (event) {
+    numcars = Number(event.target.value);
+    document.getElementById("carsval").textContent = numcars;
+    setupcars();
+});
+
+document.getElementById("delayslider").addEventListener("input", function (event) {
+    reactiondelay = Number(event.target.value);
+    document.getElementById("delayval").textContent = reactiondelay;
+});
+
+document.getElementById("gapslider").addEventListener("input", function (event) {
+    cargap = Number(event.target.value);
+    document.getElementById("gapval").textContent = cargap.toFixed(2);
+});
 setupcars();
 loop();
